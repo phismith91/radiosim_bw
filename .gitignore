@@ -9,6 +9,9 @@ dist
 # Node dependencies
 node_modules
 
+# Local Nuxt test-utils marker
+.nuxtrc
+
 # Logs
 logs
 *.log
