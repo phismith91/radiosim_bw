@@ -8,7 +8,7 @@ const store = useDeviceStore();
 
 <template>
   <div class="h-full w-full bg-black rounded-md p-2 flex flex-col text-xs no-select">
-    <div class="font-bold text-center mb-1">LK24</div>
+    <div class="font-bold text-center mb-1">{{ store.activeDeviceProfile.label }}</div>
 
     <div v-if="!store.isPoweredOff" class="flex min-h-80 max-h-80">
       <BootScreen v-if="store.isBooting"/>
