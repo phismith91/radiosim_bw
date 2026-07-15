@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import type {Contexts, Folder, Group} from "~/types/interfaces";
 import {Mode} from "~/types/interfaces";
 import {useSound} from "~/composables/useSound";
+import {deviceProfiles, type DeviceProfile} from "~/data/deviceProfiles";
 
 export const useDeviceStore = defineStore('device', {
     state: () => ({
@@ -32,6 +33,7 @@ export const useDeviceStore = defineStore('device', {
         hasManDownFeature: false,
         manDownActive: false,
         manDownWarning: false,
+        deviceModel: 'hrt-sc20' as string,
     }),
     actions: {
         updateDateTime() {
@@ -132,6 +134,9 @@ export const useDeviceStore = defineStore('device', {
         },
         getContexts(): Contexts {
             return this.contexts;
+        },
+        activeDeviceProfile(): DeviceProfile {
+            return deviceProfiles.find(p => p.id === this.deviceModel) ?? deviceProfiles[0];
         }
     }
 });
