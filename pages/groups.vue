@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {folderData} from "~/data/folderData";
+import {rlpFolderData as folderData} from "~/data/regions/rlp";
 
 const folderDataRef = ref(folderData);
 const fileInput = ref<HTMLInputElement | null>(null);

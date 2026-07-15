@@ -1,10 +1,10 @@
-// /data/folderData.ts
+// /data/regions/rlp.ts
 import {Mode, type Root} from "~/types/interfaces";
 
 /**
  * TMO & DMO Gruppenmatrix - Abgerufen von https://bks-portal.rlp.de/organisation/autorisierte-stelle am 13.11.2024
  */
-export const folderData: Root = {
+export const rlpFolderData: Root = {
     description: "Standardkonfiguration für FunkSim",
     folders: [
         {

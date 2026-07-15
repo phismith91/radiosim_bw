@@ -1,6 +1,6 @@
 // /stores/useNavigationStore.ts
 import type {Folder, Group, Root} from "~/types/interfaces";
-import {folderData} from '@/data/folderData';
+import {rlpFolderData as folderData} from '@/data/regions/rlp';
 
 export const useNavigationStore = defineStore('navigation', {
     state: () => ({
