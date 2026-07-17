@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import {useDeviceStore} from "~/stores/useDeviceStore";
 import {useAppSettingsStore} from "~/stores/useAppSettingsStore";
+import {deviceProfiles} from "~/data/deviceProfiles";
+import {regions} from "~/data/regions";
 
 const device = useDeviceStore();
 const settings = useAppSettingsStore();
@@ -42,6 +44,22 @@ const hasManDownFeature = computed<boolean>({
             @input="updateTimeout($event.target?.value)"
             class="mt-1 block w-full p-2 border border-gray-300 rounded-md"
         />
+      </div>
+
+      <div>
+        <label for="deviceModel" class="block text-sm font-medium text-gray-700">Gerätetyp</label>
+        <select id="deviceModel" v-model="device.deviceModel"
+                class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+          <option v-for="profile in deviceProfiles" :key="profile.id" :value="profile.id">{{ profile.label }}</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="region" class="block text-sm font-medium text-gray-700">Bundesland</label>
+        <select id="region" v-model="settings.region"
+                class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+          <option v-for="region in regions" :key="region.id" :value="region.id">{{ region.label }}</option>
+        </select>
       </div>
 
       <div>
