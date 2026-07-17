@@ -2,7 +2,7 @@
 import {useNavigationStore} from "~/stores/useNavigationStore";
 
 const navigation = useNavigationStore();
-const folderDataRef = ref(navigation.regionData);
+const folderDataRef = computed(() => navigation.regionData);
 const fileInput = ref<HTMLInputElement | null>(null);
 
 function downloadFolderData() {
