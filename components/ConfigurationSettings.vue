@@ -12,6 +12,11 @@ function updateTimeout(value: number) {
   settings.setModalTimeout(value);
 }
 
+function onRegionChange() {
+  device.clearGroup();
+  navigation.initialize();
+}
+
 function listenDebug(e: KeyboardEvent) {
   if (e.key === 'D') {
     settings.debug = !settings.debug;
@@ -56,7 +61,7 @@ const hasManDownFeature = computed<boolean>({
 
       <div>
         <label for="region" class="block text-sm font-medium text-gray-700">Bundesland</label>
-        <select id="region" v-model="settings.region"
+        <select id="region" v-model="settings.region" @change="onRegionChange"
                 class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
           <option v-for="region in regions" :key="region.id" :value="region.id">{{ region.label }}</option>
         </select>

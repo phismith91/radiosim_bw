@@ -69,6 +69,10 @@ export const useDeviceStore = defineStore('device', {
         toggleLock() {
             this.locked = !this.locked;
         },
+        clearGroup() {
+            this.group = null;
+            this.folder = null;
+        },
         confirmGroupChange(selectedGroup: Group | null, selectedFolder: Folder | null) {
             const {playSound} = useSound();
 
