@@ -1,6 +1,7 @@
 // /stores/useNavigationStore.ts
 import type {Folder, Group, Root} from "~/types/interfaces";
-import {rlpFolderData as folderData} from '@/data/regions/rlp';
+import {regions} from '@/data/regions';
+import {useAppSettingsStore} from '@/stores/useAppSettingsStore';
 
 export const useNavigationStore = defineStore('navigation', {
     state: () => ({
@@ -10,6 +11,13 @@ export const useNavigationStore = defineStore('navigation', {
         path: [] as string[], // Der Navigationspfad
         numberSearch: '',
     }),
+
+    getters: {
+        regionData(): Root {
+            const settings = useAppSettingsStore();
+            return regions.find(r => r.id === settings.region)?.data ?? regions[0].data;
+        },
+    },
 
     actions: {
         initialize(selectedGroup?: Group) {
@@ -27,7 +35,7 @@ export const useNavigationStore = defineStore('navigation', {
                 }
             } else {
                 this.currentLevel = 1;
-                this.currentFolder = folderData.folders[0];
+                this.currentFolder = this.regionData.folders[0];
                 this.currentGroup = null;
                 this.path = [];
             }
@@ -41,7 +49,7 @@ export const useNavigationStore = defineStore('navigation', {
 
                 if (this.path.length == 0) {
                     this.path.pop();
-                    this.currentFolder = folderData.folders.find(f => f.name === parentFolder) || null;
+                    this.currentFolder = this.regionData.folders.find(f => f.name === parentFolder) || null;
                     this.currentGroup = null;
                 } else {
                     this.currentFolder = this.getFolderByPath(this.path);
@@ -76,7 +84,7 @@ export const useNavigationStore = defineStore('navigation', {
             const curParentFolder = this.getFolderByPath(this.path);
 
             if (!curParentFolder) { // wir sind auf Root-Level
-                this.navigateThrough(folderData.folders, direction);
+                this.navigateThrough(this.regionData.folders, direction);
             } else if (curParentFolder.subFolders) { // wir sind auf einer Unterebene
                 this.navigateThrough(curParentFolder.subFolders, direction);
             }
@@ -177,9 +185,7 @@ export const useNavigationStore = defineStore('navigation', {
             }
 
             function searchFolders(currentFolder: Folder): Folder | null {
-                // Wenn der aktuelle Ordner dem gesuchten Namen entspricht
                 if (currentFolder.name === folder) {
-                    // Falls der Ordner Gruppen hat, suchen wir nach der passenden Gruppe
                     if (currentFolder.groups) {
                         const foundGroup = currentFolder.groups.find(
                             (group: Group) => group.name === groupName
@@ -190,7 +196,6 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
-                // Falls der Ordner Unterordner hat, durchsuche sie rekursiv
                 if (currentFolder.subFolders) {
                     for (const subFolder of currentFolder.subFolders) {
                         const result = searchFolders(subFolder);
@@ -200,18 +205,17 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
-                // Wenn nichts gefunden wurde, gib null zurück
                 return null;
             }
 
-            return searchRoot(folderData);
+            return searchRoot(this.regionData);
         },
 
         getFolderPath(search: string): string[] {
             console.debug('Searching for folder', search);
             let path: string[] = [];
 
-            for (const folder of folderData.folders) {
+            for (const folder of this.regionData.folders) {
                 const found = this.searchPath(search, folder, [folder.name]);
                 if (found.length > 0) {
                     path.push(...found);
@@ -228,21 +232,17 @@ export const useNavigationStore = defineStore('navigation', {
 
             console.debug('Searching for folder', search, 'inside', currentFolder.name);
 
-            // Wenn der aktuelle Ordner dem gesuchten Namen entspricht
             if (currentFolder.name === search) {
                 path.push(...currentPath);
                 return path;
             }
 
-            // Falls der Ordner Unterordner hat, durchsuche sie rekursiv
             if (currentFolder.subFolders) {
                 for (const subFolder of currentFolder.subFolders) {
-                    // wenn der Ordner bereits im currentFolder ist nicht weiter suchen
                     if (subFolder.name === search) {
                         return currentPath;
                     }
 
-                    // ansonsten eine Ebene tiefer suchen
                     path.push(...this.searchPath(search, subFolder, [...currentPath, subFolder.name]));
                 }
             }
@@ -253,7 +253,7 @@ export const useNavigationStore = defineStore('navigation', {
         getFolderByPath(pathArray: string[]): Folder | null {
             console.log('getFolderByPath...');
 
-            let root: Root = folderData;
+            let root: Root = this.regionData;
             let currentFolder: Folder | null = null;
 
             for (const folderName of pathArray) {
@@ -290,7 +290,6 @@ export const useNavigationStore = defineStore('navigation', {
             console.log('Searching for', groupNumber);
 
             function searchFolders(currentFolder: Folder): { group: Group; folder: Folder } | null {
-                // Falls der Ordner Gruppen hat, suchen wir nach der passenden Gruppe
                 if (currentFolder.groups) {
                     const foundGroup = currentFolder.groups.find(
                         (group: Group) => group.number == groupNumber
@@ -300,7 +299,6 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
-                // Falls der Ordner Unterordner hat, durchsuche sie rekursiv
                 if (currentFolder.subFolders) {
                     for (const subFolder of currentFolder.subFolders) {
                         const result = searchFolders(subFolder);
@@ -310,11 +308,10 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
-                // Wenn nichts gefunden wurde, gib null zurück
                 return null;
             }
 
-            for (const folder of folderData.folders) {
+            for (const folder of this.regionData.folders) {
                 const found = searchFolders(folder);
                 if (found) {
                     return found;

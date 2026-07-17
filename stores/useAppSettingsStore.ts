@@ -5,6 +5,7 @@ export const useAppSettingsStore = defineStore('settings', {
         modalPostAction: {} as Function,
         modalTimeout: 5, // Standard Timeout von 5 Sekunden
         debug: false,
+        region: 'bw' as string,
     }),
     actions: {
         setModalTimeout(timeout: number) {
