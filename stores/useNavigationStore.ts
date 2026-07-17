@@ -185,7 +185,9 @@ export const useNavigationStore = defineStore('navigation', {
             }
 
             function searchFolders(currentFolder: Folder): Folder | null {
+                // Wenn der aktuelle Ordner dem gesuchten Namen entspricht
                 if (currentFolder.name === folder) {
+                    // Falls der Ordner Gruppen hat, suchen wir nach der passenden Gruppe
                     if (currentFolder.groups) {
                         const foundGroup = currentFolder.groups.find(
                             (group: Group) => group.name === groupName
@@ -196,6 +198,7 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
+                // Falls der Ordner Unterordner hat, durchsuche sie rekursiv
                 if (currentFolder.subFolders) {
                     for (const subFolder of currentFolder.subFolders) {
                         const result = searchFolders(subFolder);
@@ -205,6 +208,7 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
+                // Wenn nichts gefunden wurde, gib null zurück
                 return null;
             }
 
@@ -232,17 +236,21 @@ export const useNavigationStore = defineStore('navigation', {
 
             console.debug('Searching for folder', search, 'inside', currentFolder.name);
 
+            // Wenn der aktuelle Ordner dem gesuchten Namen entspricht
             if (currentFolder.name === search) {
                 path.push(...currentPath);
                 return path;
             }
 
+            // Falls der Ordner Unterordner hat, durchsuche sie rekursiv
             if (currentFolder.subFolders) {
                 for (const subFolder of currentFolder.subFolders) {
+                    // wenn der Ordner bereits im currentFolder ist nicht weiter suchen
                     if (subFolder.name === search) {
                         return currentPath;
                     }
 
+                    // ansonsten eine Ebene tiefer suchen
                     path.push(...this.searchPath(search, subFolder, [...currentPath, subFolder.name]));
                 }
             }
@@ -290,6 +298,7 @@ export const useNavigationStore = defineStore('navigation', {
             console.log('Searching for', groupNumber);
 
             function searchFolders(currentFolder: Folder): { group: Group; folder: Folder } | null {
+                // Falls der Ordner Gruppen hat, suchen wir nach der passenden Gruppe
                 if (currentFolder.groups) {
                     const foundGroup = currentFolder.groups.find(
                         (group: Group) => group.number == groupNumber
@@ -299,6 +308,7 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
+                // Falls der Ordner Unterordner hat, durchsuche sie rekursiv
                 if (currentFolder.subFolders) {
                     for (const subFolder of currentFolder.subFolders) {
                         const result = searchFolders(subFolder);
@@ -308,6 +318,7 @@ export const useNavigationStore = defineStore('navigation', {
                     }
                 }
 
+                // Wenn nichts gefunden wurde, gib null zurück
                 return null;
             }
 
