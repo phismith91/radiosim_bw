@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import {rlpFolderData as folderData} from "~/data/regions/rlp";
+import {useNavigationStore} from "~/stores/useNavigationStore";
 
-const folderDataRef = ref(folderData);
+const navigation = useNavigationStore();
+const folderDataRef = ref(navigation.regionData);
 const fileInput = ref<HTMLInputElement | null>(null);
 
 function downloadFolderData() {
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(folderData, null, 2));
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(navigation.regionData, null, 2));
   const downloadAnchorNode = document.createElement('a');
   downloadAnchorNode.setAttribute("href", dataStr);
   downloadAnchorNode.setAttribute("download", "folderData.json");
