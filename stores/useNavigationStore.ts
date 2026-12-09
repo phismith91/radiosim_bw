@@ -22,7 +22,9 @@ export const useNavigationStore = defineStore('navigation', {
     actions: {
         initialize(selectedGroup?: Group) {
             if (selectedGroup) {
-                const {group, folder} = this.findGroupByNumber(selectedGroup.number) || {group: null, folder: null};
+                // BW-DMO-Nummern kommen mehrfach vor, daher zuerst mit Name suchen
+                const {group, folder} = this.findGroupByNumber(selectedGroup.number, selectedGroup.name)
+                    ?? this.findGroupByNumber(selectedGroup.number) ?? {group: null, folder: null};
 
                 if (folder) {
                     const path = this.getFolderPath(folder.name);
@@ -65,7 +67,7 @@ export const useNavigationStore = defineStore('navigation', {
         },
 
         navigateDown() {
-            if (this.currentFolder.subFolders?.length > 0) {
+            if (this.currentFolder?.subFolders?.length > 0) {
                 this.currentLevel++;
                 this.path.push(this.currentFolder.name);
 
@@ -294,14 +296,14 @@ export const useNavigationStore = defineStore('navigation', {
             return currentFolder;
         },
 
-        findGroupByNumber(groupNumber: number): { group: Group; folder: Folder } | null {
+        findGroupByNumber(groupNumber: number, groupName?: string): { group: Group; folder: Folder } | null {
             console.log('Searching for', groupNumber);
 
             function searchFolders(currentFolder: Folder): { group: Group; folder: Folder } | null {
                 // Falls der Ordner Gruppen hat, suchen wir nach der passenden Gruppe
                 if (currentFolder.groups) {
                     const foundGroup = currentFolder.groups.find(
-                        (group: Group) => group.number == groupNumber
+                        (group: Group) => group.number == groupNumber && (!groupName || group.name === groupName)
                     );
                     if (foundGroup) {
                         return {group: foundGroup, folder: currentFolder};

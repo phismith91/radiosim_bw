@@ -29,7 +29,7 @@
       </div>
 
       <!-- Konfigurationskomponente -->
-      <div class="hidden lg:block">
+      <div>
         <ConfigurationSettings/>
       </div>
     </div>

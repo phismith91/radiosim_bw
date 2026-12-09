@@ -13,6 +13,7 @@ function updateTimeout(value: number) {
 }
 
 function onRegionChange() {
+  settings.setRegion(settings.region);
   device.clearGroup();
   navigation.initialize();
 }

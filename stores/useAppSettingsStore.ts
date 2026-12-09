@@ -5,9 +5,13 @@ export const useAppSettingsStore = defineStore('settings', {
         modalPostAction: {} as Function,
         modalTimeout: 5, // Standard Timeout von 5 Sekunden
         debug: false,
-        region: 'bw' as string,
+        region: localStorage.getItem('funksim-region') ?? 'bw', // ssr: false, daher sicher
     }),
     actions: {
+        setRegion(region: string) {
+            this.region = region;
+            localStorage.setItem('funksim-region', region);
+        },
         setModalTimeout(timeout: number) {
             this.modalTimeout = timeout;
         },

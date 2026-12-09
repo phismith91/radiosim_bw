@@ -3,8 +3,10 @@ import {Mode, type Root} from "~/types/interfaces";
 
 /**
  * TMO & DMO Gruppenmatrix Landkreis Böblingen (BB) - Baden-Württemberg
- * Quelle: Digitalfunkatlas Baden-Württemberg, Stand Dezember 2023, S. 30-32
- * (Ministerium des Inneren, für Digitalisierung und Kommunen)
+ * Quelle: Digitalfunkatlas Baden-Württemberg, Stand Mai 2026, S. 21-23
+ * (Ministerium des Inneren, für Digitalisierung und Kommunen), abgeglichen am 09.12.2026
+ * https://www.lfs-bw.de/fileadmin/LFS-BW/themen/technik/funk/digitalfunk/dokumente/Digitalfunkatlas_BW.pdf
+ * SHA-256: 5944e46df672a532b146cf3914360e009d05e6fc485a7664e7a09f48d1325f68
  */
 export const bwFolderData: Root = {
     description: "Standardkonfiguration für FunkSim - Baden-Württemberg (Landkreis Böblingen)",
@@ -79,8 +81,8 @@ export const bwFolderData: Root = {
                             name: "Werkfeuerwehren",
                             groups: [
                                 {name: "WF Bosch (FW BB LG REB)", number: 1477, mode: Mode.TMO},
-                                {name: "WF Daimler AG (FW BB LG SID)", number: 7154, mode: Mode.TMO},
-                                {name: "WF Dr.Ing.h.c.F. Porsche AG (FW BB LG WEP)", number: 7157, mode: Mode.TMO},
+                                {name: "WF Daimler AG (FW BB LG SID)", number: 1481, mode: Mode.TMO},
+                                {name: "WF Dr.Ing.h.c.F. Porsche AG (FW BB LG WEP)", number: 1487, mode: Mode.TMO},
                             ],
                         },
                     ],
@@ -134,9 +136,11 @@ export const bwFolderData: Root = {
                     id: 13,
                     name: "BOS-übergreifend",
                     groups: [
-                        {name: "BOS BB 01", number: 3671, mode: Mode.TMO},
-                        {name: "BOS BB 02", number: 3672, mode: Mode.TMO},
-                        {name: "BOS BB 03", number: 3673, mode: Mode.TMO},
+                        {name: "BW BOS BB 01", number: 3671, mode: Mode.TMO},
+                        {name: "BW BOS BB 02", number: 3672, mode: Mode.TMO},
+                        {name: "BW BOS BB 03", number: 3673, mode: Mode.TMO},
+                        {name: "BW BOS BB 04", number: 3674, mode: Mode.TMO},
+                        {name: "BW BOS BB 05", number: 3675, mode: Mode.TMO},
                     ],
                 },
             ],
@@ -178,6 +182,20 @@ export const bwFolderData: Root = {
                         {name: "318_F (WF Bosch)", number: 318, mode: Mode.DMO},
                         {name: "317_F (WF Daimler AG)", number: 317, mode: Mode.DMO},
                         {name: "317_F (WF Porsche AG)", number: 317, mode: Mode.DMO},
+                    ],
+                },
+                {
+                    id: 21,
+                    name: "DMO Abschnitt/Ausbildung",
+                    groups: [
+                        {name: "319_F", number: 319, mode: Mode.DMO},
+                        {name: "320_F", number: 320, mode: Mode.DMO},
+                        {name: "321_F", number: 321, mode: Mode.DMO},
+                        {name: "322_F", number: 322, mode: Mode.DMO},
+                        {name: "323_F", number: 323, mode: Mode.DMO},
+                        {name: "324_F", number: 324, mode: Mode.DMO},
+                        {name: "325_F (Ausbildung)", number: 325, mode: Mode.DMO},
+                        {name: "326_F (Ausbildung)", number: 326, mode: Mode.DMO},
                     ],
                 },
             ],
